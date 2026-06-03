@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanushikka — MERN Stack Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f2;
+    --card: #ffffff;
+    --text: #1a1a18;
+    --muted: #6b6b65;
+    --hint: #a0a09a;
+    --border: rgba(0,0,0,0.1);
+    --border-strong: rgba(0,0,0,0.18);
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --green-mid: #5DCAA5;
+    --green-dark: #0F6E56;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111110;
+      --card: #1c1c1a;
+      --text: #e8e6de;
+      --muted: #9c9a92;
+      --hint: #6b6b65;
+      --border: rgba(255,255,255,0.1);
+      --border-strong: rgba(255,255,255,0.18);
+      --green-light: #04342C;
+      --green-dark: #9FE1CB;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 680px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem 2rem;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: var(--green-light);
+    opacity: 0.5;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--hint);
+    margin-bottom: 0.6rem;
+    position: relative;
+  }
+
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.15;
+    position: relative;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--green);
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 0.6rem;
+    position: relative;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.03em;
+  }
+
+  /* Progress */
+  .progress-wrap { margin-top: 1.5rem; position: relative; }
+
+  .progress-strip {
+    display: flex;
+    gap: 4px;
+  }
+
+  .progress-seg {
+    height: 4px;
+    flex: 1;
+    border-radius: 2px;
+    background: var(--border);
+    transition: background 0.4s;
+  }
+
+  .progress-seg.done  { background: var(--green); }
+  .progress-seg.active { background: var(--green-mid); }
+
+  .month-ticks {
+    display: flex;
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  .month-tick {
+    flex: 1;
+    font-size: 10px;
+    color: var(--hint);
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── STATS ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .stat {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-n {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-n.green { color: var(--green); }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--hint);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .phase-card {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .phase-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .phase-inner {
+    display: grid;
+    grid-template-columns: 90px 1px 1fr;
+    gap: 0;
+  }
+
+  /* Left sidebar */
+  .phase-side {
+    padding: 1.5rem 1rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .month-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--hint);
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  .dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-strong);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .dot.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+    box-shadow: 0 0 0 4px var(--green-light);
+  }
+
+  /* Divider */
+  .phase-divider {
+    background: var(--border);
+    width: 1px;
+    margin: 1.5rem 0;
+  }
+
+  /* Content */
+  .phase-content {
+    padding: 1.5rem;
+  }
+
+  .phase-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 1rem;
+  }
+
+  .phase-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-right: 4px;
+  }
+
+  .pill {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 5px;
+    border: 0.5px solid transparent;
+    font-weight: 400;
+  }
+
+  .pill-html  { background: #FAECE7; color: #993C1D; border-color: #F0997B; }
+  .pill-css   { background: #E6F1FB; color: #185FA5; border-color: #85B7EB; }
+  .pill-js    { background: #FAEEDA; color: #854F0B; border-color: #EF9F27; }
+  .pill-node  { background: #EAF3DE; color: #3B6D11; border-color: #97C459; }
+  .pill-exp   { background: #EEEDFE; color: #534AB7; border-color: #AFA9EC; }
+  .pill-react { background: #E1F5EE; color: #0F6E56; border-color: #5DCAA5; }
+  .pill-mongo { background: #EAF3DE; color: #3B6D11; border-color: #97C459; }
+  .pill-adv   { background: #FAEEDA; color: #854F0B; border-color: #EF9F27; }
+  .pill-full  { background: #EEEDFE; color: #534AB7; border-color: #AFA9EC; }
+  .pill-deploy{ background: #E1F5EE; color: #0F6E56; border-color: #5DCAA5; }
+
+  @media (prefers-color-scheme: dark) {
+    .pill-html  { background: #4A1B0C; color: #F0997B; border-color: #993C1D; }
+    .pill-css   { background: #042C53; color: #85B7EB; border-color: #185FA5; }
+    .pill-js    { background: #412402; color: #EF9F27; border-color: #854F0B; }
+    .pill-node  { background: #173404; color: #97C459; border-color: #3B6D11; }
+    .pill-exp   { background: #26215C; color: #AFA9EC; border-color: #534AB7; }
+    .pill-react { background: #04342C; color: #5DCAA5; border-color: #0F6E56; }
+    .pill-mongo { background: #173404; color: #97C459; border-color: #3B6D11; }
+    .pill-adv   { background: #412402; color: #EF9F27; border-color: #854F0B; }
+    .pill-full  { background: #26215C; color: #AFA9EC; border-color: #534AB7; }
+    .pill-deploy{ background: #04342C; color: #5DCAA5; border-color: #0F6E56; }
+  }
+
+  /* Tasks */
+  .tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 1rem;
+  }
+
+  .task {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .task i {
+    color: var(--hint);
+    font-size: 14px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  /* Project box */
+  .project-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius);
+    border: 0.5px dashed var(--border-strong);
+    background: var(--bg);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    text-decoration: none;
+  }
+
+  .project-box:hover {
+    background: var(--green-light);
+    border-color: var(--green-mid);
+  }
+
+  .proj-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green-dark);
+    background: var(--green-light);
+    border: 0.5px solid var(--green-mid);
+    padding: 2px 7px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .proj-badge { color: var(--green-mid); background: var(--green-light); border-color: var(--green); }
+  }
+
+  .proj-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .proj-arrow {
+    margin-left: auto;
+    color: var(--hint);
+    font-size: 14px;
+  }
+
+  /* Capstone banner */
+  .capstone-banner {
+    background: var(--green-light);
+    border-top: 0.5px solid var(--green-mid);
+    padding: 0.7rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .capstone-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green-dark);
+  }
+
+  .capstone-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--green-dark);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .capstone-banner { background: #04342C; border-color: #0F6E56; }
+    .capstone-label, .capstone-text { color: #9FE1CB; }
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--hint);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    body { padding: 1rem 0.75rem 3rem; }
+    .hero-name { font-size: 26px; }
+    .phase-inner { grid-template-columns: 70px 1px 1fr; }
+    .phase-side { padding: 1.25rem 0.75rem 1.25rem 1rem; }
+    .phase-content { padding: 1.25rem; }
+    .stats { grid-template-columns: repeat(3,1fr); gap:6px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <p class="tag">Learning Roadmap · 6 Months</p>
+    <h1 class="hero-name">Thanushikka<br><em>MERN Stack</em></h1>
+    <p class="hero-sub">MongoDB &middot; Express.js &middot; React &middot; Node.js</p>
+    <div class="progress-wrap">
+      <div class="progress-strip">
+        <div class="progress-seg active" id="seg1"></div>
+        <div class="progress-seg" id="seg2"></div>
+        <div class="progress-seg" id="seg3"></div>
+        <div class="progress-seg" id="seg4"></div>
+        <div class="progress-seg" id="seg5"></div>
+        <div class="progress-seg" id="seg6"></div>
+      </div>
+      <div class="month-ticks">
+        <span class="month-tick">M1</span>
+        <span class="month-tick">M2</span>
+        <span class="month-tick">M3</span>
+        <span class="month-tick">M4</span>
+        <span class="month-tick">M5</span>
+        <span class="month-tick">M6</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-n green">6</div>
+      <div class="stat-label">Months</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">6</div>
+      <div class="stat-label">Projects</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">4</div>
+      <div class="stat-label">Technologies</div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+
+    <!-- Month 1 -->
+    <div class="phase-card">
+      <div class="phase-inner">
+        <div class="phase-side">
+          <span class="month-num">Month 1<br>Wks 1–4</span>
+          <div class="dot active">1</div>
+        </div>
+        <div class="phase-divider"></div>
+        <div class="phase-content">
+          <div class="phase-top">
+            <span class="phase-title">Web Foundations</span>
+            <span class="pill pill-html">HTML5</span>
+            <span class="pill pill-css">CSS3</span>
+            <span class="pill pill-js">JavaScript</span>
+          </div>
+          <div class="tasks">
+            <div class="task"><i class="ti ti-point-filled"></i>HTML5 semantics, forms &amp; accessibility</div>
+            <div class="task"><i class="ti ti-point-filled"></i>CSS flexbox, grid &amp; responsive design</div>
+            <div class="task"><i class="ti ti-point-filled"></i>JS core: variables, loops, functions, DOM</div>
+            <div class="task"><i class="ti ti-point-filled"></i>ES6+: arrow functions, destructuring, promises</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Fetch API &amp; async/await basics</div>
+          </div>
+          <a class="project-box" href="https://www.frontendmentor.io/challenges" target="_blank">
+            <span class="proj-badge">Project</span>
+            <span class="proj-name">Personal Portfolio Website</span>
+            <i class="ti ti-arrow-right proj-arrow"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Month 2 -->
+    <div class="phase-card">
+      <div class="phase-inner">
+        <div class="phase-side">
+          <span class="month-num">Month 2<br>Wks 5–8</span>
+          <div class="dot">2</div>
+        </div>
+        <div class="phase-divider"></div>
+        <div class="phase-content">
+          <div class="phase-top">
+            <span class="phase-title">Node.js &amp; Express</span>
+            <span class="pill pill-node">Node.js</span>
+            <span class="pill pill-exp">Express</span>
+          </div>
+          <div class="tasks">
+            <div class="task"><i class="ti ti-point-filled"></i>Node.js runtime, modules, npm &amp; file system</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Express.js: routing, middleware, error handling</div>
+            <div class="task"><i class="ti ti-point-filled"></i>REST API design: GET, POST, PUT, DELETE</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Environment variables &amp; dotenv</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Postman — testing your own APIs</div>
+          </div>
+          <a class="project-box" href="https://expressjs.com/en/starter/hello-world.html" target="_blank">
+            <span class="proj-badge">Project</span>
+            <span class="proj-name">REST API — Notes / Todo App</span>
+            <i class="ti ti-arrow-right proj-arrow"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Month 3 -->
+    <div class="phase-card">
+      <div class="phase-inner">
+        <div class="phase-side">
+          <span class="month-num">Month 3<br>Wks 9–12</span>
+          <div class="dot">3</div>
+        </div>
+        <div class="phase-divider"></div>
+        <div class="phase-content">
+          <div class="phase-top">
+            <span class="phase-title">MongoDB &amp; Auth</span>
+            <span class="pill pill-mongo">MongoDB</span>
+            <span class="pill pill-exp">Mongoose</span>
+          </div>
+          <div class="tasks">
+            <div class="task"><i class="ti ti-point-filled"></i>MongoDB Atlas setup, documents &amp; collections</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Mongoose: schemas, models, CRUD operations</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Relationships: referencing &amp; embedding documents</div>
+            <div class="task"><i class="ti ti-point-filled"></i>JWT authentication &amp; bcrypt password hashing</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Protected routes with middleware</div>
+          </div>
+          <a class="project-box" href="https://www.mongodb.com/docs/atlas/" target="_blank">
+            <span class="proj-badge">Project</span>
+            <span class="proj-name">User Auth System (Register + Login)</span>
+            <i class="ti ti-arrow-right proj-arrow"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Month 4 -->
+    <div class="phase-card">
+      <div class="phase-inner">
+        <div class="phase-side">
+          <span class="month-num">Month 4<br>Wks 13–16</span>
+          <div class="dot">4</div>
+        </div>
+        <div class="phase-divider"></div>
+        <div class="phase-content">
+          <div class="phase-top">
+            <span class="phase-title">React Fundamentals</span>
+            <span class="pill pill-react">React</span>
+          </div>
+          <div class="tasks">
+            <div class="task"><i class="ti ti-point-filled"></i>Components, JSX, props &amp; state</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Hooks: useState, useEffect, useContext</div>
+            <div class="task"><i class="ti ti-point-filled"></i>React Router DOM — multi-page navigation</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Axios: connecting React to a backend API</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Forms, controlled inputs &amp; validation</div>
+          </div>
+          <a class="project-box" href="https://react.dev/learn" target="_blank">
+            <span class="proj-badge">Project</span>
+            <span class="proj-name">Movie / Recipe Finder App (with API)</span>
+            <i class="ti ti-arrow-right proj-arrow"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Month 5 -->
+    <div class="phase-card">
+      <div class="phase-inner">
+        <div class="phase-side">
+          <span class="month-num">Month 5<br>Wks 17–20</span>
+          <div class="dot">5</div>
+        </div>
+        <div class="phase-divider"></div>
+        <div class="phase-content">
+          <div class="phase-top">
+            <span class="phase-title">Advanced React &amp; State</span>
+            <span class="pill pill-adv">Redux / Zustand</span>
+            <span class="pill pill-react">React Advanced</span>
+          </div>
+          <div class="tasks">
+            <div class="task"><i class="ti ti-point-filled"></i>Global state: Redux Toolkit or Zustand</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Custom hooks &amp; performance (useMemo, useCallback)</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Code splitting, lazy loading &amp; React.Suspense</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Tailwind CSS or styled-components</div>
+            <div class="task"><i class="ti ti-point-filled"></i>File uploads, image handling (Multer / Cloudinary)</div>
+          </div>
+          <a class="project-box" href="https://redux-toolkit.js.org/introduction/getting-started" target="_blank">
+            <span class="proj-badge">Project</span>
+            <span class="proj-name">Social Media Feed with Image Upload</span>
+            <i class="ti ti-arrow-right proj-arrow"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Month 6 -->
+    <div class="phase-card">
+      <div class="phase-inner">
+        <div class="phase-side">
+          <span class="month-num">Month 6<br>Wks 21–24</span>
+          <div class="dot">6</div>
+        </div>
+        <div class="phase-divider"></div>
+        <div class="phase-content">
+          <div class="phase-top">
+            <span class="phase-title">Full-Stack Capstone</span>
+            <span class="pill pill-full">Full MERN</span>
+            <span class="pill pill-deploy">Deployment</span>
+          </div>
+          <div class="tasks">
+            <div class="task"><i class="ti ti-point-filled"></i>Connect all layers: React → Express → MongoDB</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Real-time features with Socket.io (optional)</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Deploy backend on Render / Railway</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Deploy frontend on Vercel / Netlify</div>
+            <div class="task"><i class="ti ti-point-filled"></i>Write README, push to GitHub — build your portfolio</div>
+          </div>
+          <a class="project-box" href="https://render.com" target="_blank">
+            <span class="proj-badge">Capstone</span>
+            <span class="proj-name">Full-Stack E-commerce or Blog Platform</span>
+            <i class="ti ti-arrow-right proj-arrow"></i>
+          </a>
+        </div>
+      </div>
+      <div class="capstone-banner">
+        <i class="ti ti-trophy" style="color:var(--green); font-size:16px;"></i>
+        <span class="capstone-label">Goal</span>
+        <span class="capstone-text">Live full-stack MERN app deployed &amp; on GitHub</span>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="footer" style="margin-top:1.5rem;">
+    Thanushikka Sivagnanasundaram &mdash; MERN Stack Journey 2024
+  </p>
+
+</div>
+</body>
+</html>
